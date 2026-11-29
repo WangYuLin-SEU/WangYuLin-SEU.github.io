@@ -116,6 +116,7 @@
 <span class="p">)</span>
 <span class="n">retained</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">"retained_records"</span><span class="p">]</span>
 </code></pre></div>
+<p>重新筛选接口要求单独的输出文件。在读写输入前，会拒绝与原始 JSON、原图或相机文件相同的输出路径，也会检查软链接和硬链接别名。</p>
 <p><code>Tester.postprocess_wapr(records, meshes_by_id, cam_K, image.shape, wbps_threshold, nms_iou_threshold, device)</code> 用于处理已有内存记录。<code>meshes_by_id</code> 将通过评分的 BOP 编号映射到米制网格。三种 WAPR 预测模式均在 Tester 内调用这个方法，入口脚本及 refinement group 不再保留筛选或 NMS 实现。</p>
 <h2 id="zh-两个不同的阈值">两个不同的阈值</h2>
 <div aria-label="横向滚动表格" class="table-scroll" role="region" tabindex="0"><table>
@@ -208,6 +209,7 @@
 <span class="p">)</span>
 <span class="n">retained</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">"retained_records"</span><span class="p">]</span>
 </code></pre></div>
+<p>The saved-result API requires a separate output file. It rejects paths that refer to the raw JSON, original image or camera file, including symlink and hardlink aliases, before reading or writing the inputs.</p>
 <p><code>Tester.postprocess_wapr(records, meshes_by_id, cam_K, image.shape, wbps_threshold, nms_iou_threshold, device)</code> handles existing in-memory records. <code>meshes_by_id</code> maps each qualifying BOP ID to its meter mesh. All three WAPR prediction modes use this same method inside <code>Tester</code>; no filtering or NMS implementation is kept in the entry script or refinement group.</p>
 <h2 id="en-two-different-thresholds">Two different thresholds</h2>
 <div aria-label="Horizontally scrollable table" class="table-scroll" role="region" tabindex="0"><table>

@@ -146,7 +146,7 @@
             |--- autosplit_val.txt
 </code></pre></div>
 <p>检测器就绪后，接下来为位姿网络<a href="coordinate-labels.html?lang=zh">生成正背面坐标标签</a>。</p>
-<p>相对路径按本页要求从仓库根目录运行时解析。数据根、PBR、配置和权重路径分别构造，不重复拼接数据根。最终权重存在并不代替实际推理验证。</p></div>
+<p>相对路径按本页要求从仓库根目录运行时解析。YAML 生成器先确定输出目录的绝对位置，再写入 split 文件的绝对路径，避免 Ultralytics 再次拼接 YAML 所在目录。检测器类别顺序沿用 <code>models_info.json</code>。最终权重存在并不代替实际推理验证。</p></div>
 <div class="doc-language en"><h1 id="en-train-the-2d-detector">Train the 2D detector</h1>
 <p>This page uses preparation, training or evaluation scripts in this repository’s root. Prepare the dependencies described in <a href="installation.html?lang=en#en-public-training-and-rendering-source">Installation</a>, then run the commands from the repository root. Application inference examples use the root <code>s4_p3_*.py</code> scripts.</p>
 <p>HccePose(BF) uses YOLOv11 to locate objects and estimates a 6D pose from each detected crop. To train a detector for your objects, convert the images and BOP annotations from your <a href="rendering.html?lang=en">PBR scenes</a> to YOLO format.</p>
@@ -205,7 +205,7 @@
             |--- autosplit_val.txt
 </code></pre></div>
 <p>Next, <a href="coordinate-labels.html?lang=en">generate the front and back coordinate labels</a> for the pose network.</p>
-<p>Relative paths resolve from the repository root as required above. Dataset, PBR, configuration and weight paths are constructed separately without repeating the root. A final weight file still needs an actual inference check.</p></div></article>
+<p>Relative paths resolve from the repository root as required above. The YAML generator resolves its output directory to an absolute path and writes absolute split-file paths, so Ultralytics does not prepend the YAML directory a second time. Detector class order follows <code>models_info.json</code>. A final weight file still needs an actual inference check.</p></div></article>
       <nav class="pagination pagination-bottom" aria-label="上下页 / Previous and next pages"><a rel="prev" href="rendering.html"><small><span aria-hidden="true">←</span> <span class="language-pair"><span class="zh" lang="zh-CN">上一页</span><span class="en" lang="en">Previous</span></span></small><strong><span class="language-pair"><span class="zh" lang="zh-CN">PBR 场景渲染</span><span class="en" lang="en">PBR rendering</span></span></strong></a><a rel="next" href="coordinate-labels.html"><small><span aria-hidden="true">→</span> <span class="language-pair"><span class="zh" lang="zh-CN">下一页</span><span class="en" lang="en">Next</span></span></small><strong><span class="language-pair"><span class="zh" lang="zh-CN">前后表面坐标标签</span><span class="en" lang="en">Front/back coordinate labels</span></span></strong></a></nav>
       <footer class="page-footer"><span>HCCEPose</span><a href="https://wangyulin-seu.github.io/?lang=en" data-project-directory=""><span class="language-pair"><span class="zh" lang="zh-CN">全部项目</span><span class="en" lang="en">All projects</span></span></a><span class="language-pair"><span class="zh" lang="zh-CN">从 CAD 模型到 6D 位姿</span><span class="en" lang="en">From CAD models to 6D poses</span></span></footer>
     </main>

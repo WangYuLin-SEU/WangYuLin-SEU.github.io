@@ -148,6 +148,7 @@ nohup python -u -m torch.distributed.launch --nproc_per_node 6 s4_p2_train_bf_pb
 |--- train_pbr_xyz_GT_front
 </code></pre></div>
 <p>训练过程中的 <code>test()</code> 从同一个 <code>train_pbr</code> 划分中抽取 1% 的样本，可以用来观察训练进度。要报告基准成绩，请在对应的测试集上进行 <a href="bop-evaluation.html?lang=zh">BOP 评测</a>。</p>
+<p>加载网络前，训练入口检查当前物体是否至少有一个完整训练批次，以及 1% 样本数取整后的监控集是否非空；不满足时报告物体编号和两组记录数。监控函数收到空加载器也会明确报错，避免产生 NaN 分数或先验。采样比例保持不变。</p>
 <p>本地监控指标对存在非平凡对称变换的物体使用 ADD-S，其余使用 ADD；空对称列表或仅单位变换仍使用 ADD。通过阈值保持物体直径的 10%。该指标不代替官方 BOP 评分。</p>
 <p>续训时，已有 checkpoint 无法恢复会停止并报告文件和原因，不会静默重置训练步数。只有 checkpoint 目录不存在或为空才开始新训练。</p></div>
 <div class="doc-language en"><h1 id="en-train-hcceposebf-for-each-object">Train HccePose(BF) for each object</h1>
@@ -210,6 +211,7 @@ nohup python -u -m torch.distributed.launch --nproc_per_node 6 s4_p2_train_bf_pb
 |--- train_pbr_xyz_GT_front
 </code></pre></div>
 <p>During training, <code>test()</code> samples 1% of the same <code>train_pbr</code> split to monitor progress. For benchmark scores, run <a href="bop-evaluation.html?lang=en">BOP evaluation</a> on the corresponding test split.</p>
+<p>Before loading a network, the training entry checks that the selected object has at least one full training batch and a nonempty monitoring set after integer truncation of the 1% sample count. Otherwise it reports the object ID and both record counts. An empty monitoring loader also raises an error instead of producing a NaN score or prior. The sampling ratio remains unchanged.</p>
 <p>Local monitoring uses ADD-S for objects with a nontrivial symmetry transform and ADD otherwise; empty symmetry lists or identity-only transforms keep ADD. The pass threshold remains 10% of the object diameter. This monitoring metric does not replace official BOP scoring.</p>
 <p>An existing checkpoint that cannot be restored stops training with its path and cause instead of silently resetting the step. Only a missing or empty checkpoint directory starts a new run.</p></div></article>
       <nav class="pagination pagination-bottom" aria-label="上下页 / Previous and next pages"><a rel="prev" href="coordinate-labels.html"><small><span aria-hidden="true">←</span> <span class="language-pair"><span class="zh" lang="zh-CN">上一页</span><span class="en" lang="en">Previous</span></span></small><strong><span class="language-pair"><span class="zh" lang="zh-CN">前后表面坐标标签</span><span class="en" lang="en">Front/back coordinate labels</span></span></strong></a><a rel="next" href="tester-api.html"><small><span aria-hidden="true">→</span> <span class="language-pair"><span class="zh" lang="zh-CN">下一页</span><span class="en" lang="en">Next</span></span></small><strong><span class="language-pair"><span class="zh" lang="zh-CN">Tester 接口</span><span class="en" lang="en">Tester API</span></span></strong></a></nav>
