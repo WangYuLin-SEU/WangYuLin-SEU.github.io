@@ -23,20 +23,19 @@ license. Retain applicable copyright and license notices when redistributing.
 Third-party code and adapted upstream portions retain their original authorship
 and terms. Yulin Wang's attribution on integration files applies to the WAPR
 integration and modifications. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)
-and [licenses/manifest.json](licenses/manifest.json).
+for sources and the notices accompanying bundled resources.
 
 第三方代码及改编的上游部分保留原作者署名和许可。集成文件中的 Yulin Wang 署名
-对应 WAPR 的集成与修改；来源和条款见上述第三方声明及清单。
+对应 WAPR 的集成与修改；来源和条款见上述第三方声明及随附资源说明。
 
 The paper's coauthor list is separate from code and website authorship and is
-preserved in the citation. The four first-party model weights use
-[CC BY-ND 4.0](WEIGHTS_LICENSE.txt), separately from the source license.
-Commercial use is free. Original redistribution requires attribution; adapted weights
-may not be shared under this license. For enterprise versions, customization or
-separate adapted-weight distribution permission, contact Yulin Wang at
-shopedataset@gmail.com.
+preserved in the citation.
 
-论文的共同作者列表与代码、网站的作者署名分别维护，论文引用保留完整作者列表。
-四份第一方模型权重采用独立的 [CC BY-ND 4.0](WEIGHTS_LICENSE.txt) 许可。
-免费允许商用，原样再发行须署名，修改版权重不得共享。企业版本、定制需求或修改版
-权重的另行发行授权请联系 Yulin Wang：shopedataset@gmail.com。
+论文共同作者与代码、网站作者分别署名，论文引用保留完整作者列表。
+
+The [WAPR Model Weight License](docs/licenses/wapr-weights/WEIGHTS_LICENSE.txt) permits non-commercial use only.
+Redistribution of weights, including converted copies, is prohibited.
+
+[WAPR 模型权重许可协议](docs/licenses/wapr-weights/WEIGHTS_LICENSE.txt)仅允许非商业使用，禁止再分发权重及转换后的副本。
+
+Inquiries / 联系方式 · Yulin Wang, shopedataset@gmail.com

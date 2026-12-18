@@ -69,14 +69,12 @@ python -m wapr.bootstrap --feature det2d</code></pre>
 <p class="en"><code>python -m wapr.download_assets</code> fetches all supported small sample packs and pose weights. Full evaluation datasets and tracking sequences are separate downloads; see <a href="data-resources.html">Datasets and model resources</a>.</p>
 <p class="zh"><code>python -m wapr.download_assets</code> 下载全部支持的小样例包和位姿权重。完整评测数据集及跟踪序列另行下载，见<a href="data-resources.html">数据集与模型资源</a>。</p>
 <h2 data-inline-section="" id="pose-assets"><span class="en">Fetch</span><span class="zh">获取</span></h2>
-<p class="en">Pose weights are available from <a href="https://huggingface.co/SEU-WYL/WAPR">SEU-WYL/WAPR</a>. Package entry points prepare missing resources and reuse complete local files. Weights are stored under <code>cache/weights/</code>; shared sample data is stored under <code>cache/samples/</code>.</p>
-<p class="zh">位姿权重来自 <a href="https://huggingface.co/SEU-WYL/WAPR">SEU-WYL/WAPR</a>。包内入口准备缺失资源并复用完整的本地文件；权重存于 <code>cache/weights/</code>，共用小样存于 <code>cache/samples/</code>。</p>
-<p class="en">These paths apply to source installation. Run the installer and <code>python -m wapr.export_engines</code> before creating <code>WAPREstimator</code>; source use requires prepared weights and engines. A ready resource pack causes no Hub request. Public downloads do not send a locally stored Hugging Face token to either endpoint.</p>
-<p class="zh">上述路径适用于源码安装。构造 <code>WAPREstimator</code> 前，先运行安装脚本和 <code>python -m wapr.export_engines</code>，准备权重与引擎。资源包齐全时不会请求 Hub。公开资源下载不会向任一地址发送本机保存的 Hugging Face 令牌。</p>
-<pre><code>only = ("wapr_sapr_wbps",)</code></pre>
-<pre><code>python -m wapr.download_assets</code></pre>
-<p class="en"><code>only</code> is the tuple in <code>wapr/download_assets.py</code>. <code>only = ("wapr_sapr_wbps",)</code> downloads these four checkpoints. <code>only = ()</code> also downloads the one-frame packs named on the <a href="data-resources.html#datasets">BOP Challenge</a> page.</p>
-<p class="zh"><code>only</code> 是 <code>wapr/download_assets.py</code> 里的元组。<code>only = ("wapr_sapr_wbps",)</code> 下载这四份权重。<code>only = ()</code> 还会下载<a href="data-resources.html#datasets">BOP 挑战</a>页列出的单帧示例。</p>
+<p class="en">Request access to <a href="https://huggingface.co/SEU-WYL/WAPR">SEU-WYL/WAPR</a> and sign in with the approved account. The following command downloads missing weights and sample packs.</p>
+<p class="zh">请先在 <a href="https://huggingface.co/SEU-WYL/WAPR">SEU-WYL/WAPR</a> 申请访问，获批后使用同一账号登录。以下命令会下载缺失的权重与示例数据。</p>
+<pre><code>hf auth login
+python -m wapr.download_assets</code></pre>
+<p class="en">Use <code>cache/weights/</code> for the four checkpoints and <code>cache/samples/</code> for shared examples. When changing weights, replace all four together. For TensorRT, run <code>python -m wapr.export_engines</code> on the target GPU before inference.</p>
+<p class="zh">四份权重存放在 <code>cache/weights/</code>，共用小样存放在 <code>cache/samples/</code>。请成套更换四份权重。使用 TensorRT 时，更换后请先在目标显卡上运行 <code>python -m wapr.export_engines</code>，再开始推理。</p>
 <h2 data-inline-section="" id="third-party"><span class="en">2D detector sources</span><span class="zh">2D 检测源码</span></h2>
 <p class="en">Bootstrap prepares compatible GroundingDINO in <code>cache/sources/GroundingDINO/</code>, installs Ultralytics, and uses the official DINOv2 Torch Hub cache. Model weights are stored under <code>cache/weights/det2d/</code>. Existing compatible dependencies and cached files are reused.<sup class="license-reference en"><a aria-label="Reference and license / 参考与许可: GroundingDINO" href="#license-groundingdino" id="license-groundingdino-ref-en" role="doc-noteref">[1]</a></sup><sup class="license-reference en"><a aria-label="Reference and license / 参考与许可: Ultralytics" href="#license-ultralytics" id="license-ultralytics-ref-en" role="doc-noteref">[2]</a></sup><sup class="license-reference en"><a aria-label="Reference and license / 参考与许可: DINOv2" href="#license-dinov2" id="license-dinov2-ref-en" role="doc-noteref">[3]</a></sup></p>
 <p class="zh">默认准备会在 cache/sources/ 获取适配后的 GroundingDINO 源码。Ultralytics 通过 pip 安装，DINOv2 源码由官方 Torch Hub 管理。</p>
